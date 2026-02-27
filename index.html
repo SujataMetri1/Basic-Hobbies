@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color:wheat;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+       
+        .profile-box {
+            background-color: gray;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px;
+            margin: 20px auto;
+        }
+
+       
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: #e3edf7;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        
+         
+
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: none;
+            background-color: #4a90e2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <h1>Sujata M</h1>
+    <p>Hello I enjoy exploring  activities and learning new skills.</p>
+
+    <div class="profile-box">
+        <img src="c:\Users\Sai_Pavan_Laptop\Downloads\image3.webp" alt="Profile Image">
+       
+        <p>A curious learner who loves both indoor and outdoor hobbies.</p>
+
+        <ul id="hobbyList"></ul>
+
+        <button onclick="showOutdoorH()"> Outdoor</button>
+    </div>
+
+
+    <script>
+ 
+
+        const hobbies = [
+            { name: "Reading", type: "indoor" },
+            { name: "Gaming", type: "indoor" },
+            { name: "Hiking", type: "outdoor" },
+            { name: "Cycling", type: "outdoor" },
+            { name: "Cooking", type: "indoor" }
+        ];
+
+        const hobbyList = document.getElementById("hobbyList");
+
+        function displayH(hobbyArray) {
+            hobbyList.innerHTML = ""; 
+
+            for (let i = 0; i < hobbyArray.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = hobbyArray[i].name;
+                hobbyList.appendChild(li);
+            }
+        }
+
+      
+        function showOutdoorH() {
+            let outdoorH = [];
+
+            for (let i = 0; i < hobbies.length; i++) {
+                if (hobbies[i].type === "outdoor") {
+                    outdoorH.push(hobbies[i]);
+                }
+            }
+
+            displayH(outdoorH);
+        }
+
+        displayH(hobbies);
+    </script>
+
+</body>
+</html>
+
+
